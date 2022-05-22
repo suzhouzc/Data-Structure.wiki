@@ -79,7 +79,7 @@
  typedef struct{
   ElemType*data;
   int MaxSize;
-  int leggth;
+  int length;
 }SeqList;
 
 //在顺序表中查找第一个元素值等于e的元素，并返回其位序
