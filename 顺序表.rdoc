@@ -96,3 +96,37 @@
   ElemType data;  //数据域
   struct LNode *next;  //指针域
  }LNode,*LinkList;
+
+//初始化一个空的单链表(不带头结点)
+ bool InitList(LinkList &L){
+  L=NULL; //空表，暂时还没有任何结点
+  return true;
+ }
+
+//初始化一个的单链表（带头结点）
+ bool InitList(LinkList &L){
+  L=(LNode*)malloc(sizeof(LNode)); //分配一个头结点
+  if(L=NULL)
+    return false;
+  L->next=NULL;
+  return true;
+ }
+单链表按位序插入（带头结点）;插入操作。在表L中的第i个位置上插入指定元素e
+ status ListInsert(LinkList &L,int i,ElemType e)
+ {
+  p=L; int j=0;
+  while(j<i-1 && p!=NULL)
+ {
+  j++;
+  p=p->next;
+ }
+  if(p==NULL || j>i-1) return ERROR;
+  s=(LinkList)malloc(sizeof(LNode));  //创建新结点s
+  if (s ==NULL)exit (OVERFLOW);  //存储分配失败
+  s->data=e;
+  s->next=p->next;  //将s插入到p之后
+  p->next=s;
+  return OK;
+ }//ListInter
+ 
+
