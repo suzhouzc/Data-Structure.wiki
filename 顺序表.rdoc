@@ -90,3 +90,9 @@
   return i+1;
   return 0;
  } //时间复杂度为O(n+1/2)
+
+* 定义单链表
+ typedef struct LNode{
+  ElemType data;  //数据域
+  struct LNode *next;  //指针域
+ }LNode,*LinkList;
