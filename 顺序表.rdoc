@@ -128,5 +128,35 @@
   p->next=s;
   return OK;
  }//ListInter
- 
+不带头结点的插入操作
+ int ListInsert(LinkList &L,int i,ElemType e)
+ {
+  if(i==1)
+ {
+  s=(LinkList)malloc(sizeof(LNode));
+  if (s ==NULL)exit (OVERFLOW);
+  s->data=e;
+  s->next=L;
+  L=s; //修改头指针
+ }
+ else{ p=L;j=1;  } //与有头结点的类似
+ return OK;
+ }
+单链表的删除（带头结点）
+ListDelete(&L,i,&e):删除操作，删除表L中第i个位置的元素，并用e返回删除元素的值。
+ int ListDelete(LinkList &L,int i,ElemType &e)
+ {
+  int j=0; p=L;
+  while (j<i-1 && p->next)
+ {
+  j++;
+  p=p->next;
+ }
+ if(!(p->next)||j>i-1) return ERROR;
+ q=p->next; //q指向要删除的结点
+ e=q->data;  //用e将删除元素带回到主调函数中
+ p->next=q->next; //从单链表中删除q结点
+ free(q);  //释放q结点
+ return OK;
+ }
 
