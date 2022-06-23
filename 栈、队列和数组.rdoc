@@ -7,4 +7,38 @@ https://user-images.githubusercontent.com/98954528/174978986-b1c505f8-f476-4094-
  typedef struct{ElemType data[MaxSize]; //静态数组存放栈中元素
  int top;   //栈顶指针}SqStack;
 == 队列
+*顺序队列类型SqQueue
+ #define MaxSize 10
+ typedef struct{
+  ElemType data [MaxSize];
+  int front,rear;
+ }SqQueue;
+*循环队列
+逻辑上的环：//入队：Q.rear=((Q.rear+1)%MaxSize);可实现循环队列的算法   //出队：Q.front=(Q.front+1)%MaxSize;
+ 
+判断队列是否满：
+1、在入队时少用一个数据元素，用队尾指针加1等于对头指针判断队满（1）队满：（Q。rear+1）%MaxSize==Q.front (2)队空：Q.rear==Q.front
+
+队列中的元素个数:(rear+MaxSize-front)%MaxSize
+
+2、
+https://user-images.githubusercontent.com/98954528/175309136-32aa4484-f6ed-40c4-8bf5-5526df0dea85.png
+3、
+https://user-images.githubusercontent.com/98954528/175309685-c7e2c0a4-888f-4b32-be2b-c50d688096d5.png
+
+*链式队列
+ typedef struct LinkNode{  //链式队列结点
+  ElemType data;
+  struct LinkNode *next;
+ }LinkNode;
+
+ typedef struct{  //链式队列
+  LinkNode *front,*rear;  //队列的队头和队尾指针
+ }LinkQueue;
+https://user-images.githubusercontent.com/98954528/175310998-1605e202-6d02-4995-85e2-7680ea733495.png
+
+栈在中缀转换成后缀的方法：
+https://user-images.githubusercontent.com/98954528/175316946-f5329c45-f710-4976-9386-e66116314d6b.png
+
+
 
