@@ -1,0 +1,8 @@
+* 串的定义和存储
+https://user-images.githubusercontent.com/98954528/175547623-4cbb8372-8cd0-458c-9f52-b5252ff953e9.png
+
+引用类型的好处：1、效果同指针（地址）2、使用同传值
+* kmp算法
+
+https://user-images.githubusercontent.com/98954528/175555148-b6a309fe-2410-40a4-bbb4-f91bf3d268b6.png
+
