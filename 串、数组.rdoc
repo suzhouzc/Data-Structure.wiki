@@ -10,5 +10,13 @@ https://user-images.githubusercontent.com/98954528/175805044-11599a5a-00c3-4cf6-
 
 https://user-images.githubusercontent.com/98954528/175805067-701ec512-ebda-497c-8939-1af49fa707ae.png
 
+时间复杂度：O（m+n）
+
+
+*改进的kmp算法：
+https://user-images.githubusercontent.com/98954528/175805653-b59d004f-5136-4a64-a1b5-326bd17ac7bf.png
+ 
+算法：
+https://user-images.githubusercontent.com/98954528/175805700-cdb1d774-8d88-4fc5-977c-df3179e80365.png
 
 
