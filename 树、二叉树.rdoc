@@ -35,6 +35,61 @@ https://user-images.githubusercontent.com/98954528/175808241-37d346b1-aa85-4296-
    p=p->rchild
      }
    }
-}
+ }
+* 中序遍历（递归）
+ void InOrder (BiTree T){
+  if (T!=NULL){
+  InOrder(T->lchild);
+  visit(T);
+  InOrder(T->rchild);
+  }
+ }
+(非递归)
+ void InOrder2(BiTree T){
+  InitStack(S); BiTree p=T;
+  while(p||!IsEmpty(S)){
+  if(p){
+  Push(S,p);
+  p=p->lchild;
+ }
+ else{
+  Pop(S,p);
+  visit(p);
+  p=p->rchild;
+     }
+   }
+ }
 
+* 后序遍历（递归）
+ void PostOrder(BiTree T){
+  if(!T=NULL){
+   PostOrder(T->lchild);
+   PostOrder(T->rchild);
+   visit(T);
+  }
+ } 
+(非递归)
+ void PostOrder2(BiTree T){
+ InitStack(S);
+ BiTree p=T;
+ while(p||!IsEmpty(S)){
+  if(p){
+   Push(S,p);
+   p=p->lchild;
+   }
+   else{
+    GetTop(S,p);  //读取栈顶的结点（非出栈）
+    if(p->rchild&&p->rchild!=r){  //若右子树存在，且未被访问过
+      p=p->rchild;
+    }
+     else{
+        Pop(S,p);
+        visit(p);
+        r=p;//记录最近访问过的结点
+        p=NULL;
+        }
+    
+    }
+  }
+ }
 
