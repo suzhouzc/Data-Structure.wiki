@@ -5,4 +5,10 @@ https://user-images.githubusercontent.com/98954528/175547623-4cbb8372-8cd0-458c-
 * kmp算法
 
 https://user-images.githubusercontent.com/98954528/175555148-b6a309fe-2410-40a4-bbb4-f91bf3d268b6.png
+算法：
+https://user-images.githubusercontent.com/98954528/175805044-11599a5a-00c3-4cf6-a342-c7e62bbd9db1.png
+
+https://user-images.githubusercontent.com/98954528/175805067-701ec512-ebda-497c-8939-1af49fa707ae.png
+
+
 
