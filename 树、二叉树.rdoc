@@ -92,4 +92,26 @@ https://user-images.githubusercontent.com/98954528/175808241-37d346b1-aa85-4296-
     }
   }
  }
+* 层次遍历
+ void LevelOrder(BiTree T){
+  LinkQueue Q;
+  InitQueue(Q); BiTree p;
+  EnQueue(Q,T);
+  while(!IsEmpty (Q)){ //队列不空则循环
+  DeQueue(Q,p);
+  visit(p);
+  if(p->lchild!=NULL)
+   EnQueue(Q,p->lchild);
+  if(p->rchild!=NULL)
+   EnQueue(Q,p->rchild);
+  }
+ }
+=== 线索二叉树(0 孩子||1线索)
+https://user-images.githubusercontent.com/98954528/176383297-3bc10d40-1ad2-43d1-8814-79d70a0198f6.png
+ typedef struct ThreadNode{
+  ElemType data;
+  struct ThreadNode *lchild,*rchild;
+  int Ltag,rtag;
+ }ThreadNode,*ThreadTree;
+
 
