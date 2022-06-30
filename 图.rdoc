@@ -6,3 +6,58 @@
 https://user-images.githubusercontent.com/98954528/176401771-7dc53aa2-1e82-442d-99da-28f32918b571.png
 https://user-images.githubusercontent.com/98954528/176402089-4a9b0e9a-0869-4d97-b1d1-8b9e1a6460e3.png
 
+* （主要）深度优先遍历
+
+void DFSTraverse(Graph G)
+ {
+  for (v=0 ; v < G.vexnum;++v) visited[v]=o;  //初始化辅助数组
+  for (v=0 ; v< G.vexnum;++v)
+   if(!visited[v]) 
+    DFS(G,V);  //连通分量的个数=循环的次数
+ }
+ void DFS(Graph G,int v)
+ {
+  visited[v]=1;
+  Visit(v);  //访问顶点v
+  for(w=FirstAdjVex(G,v);w>=0;w=NextAdjVex(G,v,w))
+  if (!visited[w]) DFS(G,w); //访问v的邻接点
+ }
+
+* (递归)若以邻接矩阵法表示图，则DFS算法如下：
+ void DFS(MGraph G,int v)
+ { //从v出发深度优先遍历
+  visited[v];
+  Visit(v);
+  for(w=0;w<G.vexnum:w++)
+   if(G.arcs[v][w].adj&&!visited[w])
+   DFS(G,w);
+ }
+* （递归）若以邻接表发表示图，则DFS算法如下：
+ void DFS(ALGraph G,int v)
+ {//从v出发的深度优先遍历
+  visited[v]=1; Visit(v);
+  for (p=G.vertices[V].firstarc; p ;p=p->nextarc)
+   if (!visited[p->adjvex])
+   DFS(G,p->adjvex);
+ }
+
+* 广度优先遍历非递归遍历图G，类似于数的层次遍历
+ void BFSTraverse(Graph G)
+ {
+  for (v=0;v<G.vexnum;++v) visited[v]=0;
+  InitQueue(Q);
+  for(v=0;v<G.vexnum:++v)
+   if(！visited[v])
+    {
+      visited[v]=1;
+      Visit(v);
+      EnQueue(Q,v);
+   while(!QueueEmpty=0)
+   {
+     DeQueue(Q,u);
+     for(w=FirstAdjVex(G,u);w>=0;w=NextAdjVex(G,u,w))
+      if(!visited[w])
+       {visited[w]=1;Visit(w);EnQueue(Q,w); }
+   }    
+  }
+ }//BFSTraverse
