@@ -114,4 +114,42 @@ https://user-images.githubusercontent.com/98954528/176383297-3bc10d40-1ad2-43d1-
   int Ltag,rtag;
  }ThreadNode,*ThreadTree;
 
+== 并查集
+* 用双亲表示法（好处：方便找到根结点从而方便并与查）
+双亲表示法：每个结点中保存指向双亲的“指针”。
+ #define MAX_TREE_SIZE 100
+ typedef struct{
+  ElemType data;
+  int parent;
+ }PTNode;
+ typedef struct{
+  PTNode nodes[MAX_TREE_SIZE];  //双亲的表示
+  int n;                        //结点数
+ }PTree;
+https://user-images.githubusercontent.com/98954528/177909865-57d2d8bc-94cd-4d1b-b248-99fceca90d19.png
+
+* 并查集结构
+ #define SIZE 13
+ int UFSets[SIZE];   //集合元素的数组
+
+ //初始化并查集
+ void Initial(int S[]){
+  for(int i=0;i<SIZE;i++)
+    S[i]=-1;
+ }
+
+* 查操作
+ int Find(int S[],int x){
+  while(S[x]>=0)
+    x=S[x];
+    return x;
+ }
+
+* 并操作
+ void Union(int S[],int Root1,int Root2){
+  if(Root1==Root2)  return;   //要求Root1与Root2是不同的集合
+  S[Root2]=Root1;             //将根Root2连接到另一根Root1下面
+  
+ }
+
 
