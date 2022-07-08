@@ -142,14 +142,39 @@ https://user-images.githubusercontent.com/98954528/177909865-57d2d8bc-94cd-4d1b-
  int Find(int S[],int x){
   while(S[x]>=0)
     x=S[x];
-    return x;
+    return x;    //时间复杂度：最坏的情况下：O（n）  优化Union后的最坏的情况下：O（log2^n）    Union的最坏合并n个是O(n*log2^n)
  }
 
 * 并操作
  void Union(int S[],int Root1,int Root2){
   if(Root1==Root2)  return;   //要求Root1与Root2是不同的集合
-  S[Root2]=Root1;             //将根Root2连接到另一根Root1下面
+  S[Root2]=Root1;             //将根Root2连接到另一根Root1下面   时间复杂度： O（1）
   
+ }
+
+*并操作优化 ：Union"并"操作，小树合并到大树  //将n个合并时O（n^2） 单个是0(1)  用根节点的绝对值表示一棵树（集合）的结点总数、Union操作合并两棵树时，小树并入大树
+ void Union(int S[],int Root1,int Root2){
+  if(Root1==Root2)  return;
+  if(S[Root2]>S[Root1]){ //S[]里的数值为负数
+  S[Root1]+=S[Root2];
+  S[Root2]=Root1;  //小树Rooot2合并到大树Root1;
+ }
+  else{
+    S[Root2]+=S[Root1];
+    S[Root1]=Root2;
+   }
+ } 
+
+* 并操作优化 ：Find"查"操作：压缩路径：先找到根节点，再将查找路径上所有结点都挂到根节点下   几乎等于O（1）；是小于等于O（4）； Union的最坏合并n个是O(n*4);
+ int Find(int S[],int x){
+  int root=x;
+  while(S[root]>=0)   root=S[root];
+  while(x!=root){ //压缩路径   将该路径上的所有结点都遍历一遍并且都挂在根节点下
+   int t=S[x];   //t指向x的父节点   
+   S[x]=root;    //x直接挂到根节点下
+   x=t;
+   }
+  return root; //返回根节点编号
  }
 
 
