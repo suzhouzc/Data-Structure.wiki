@@ -8,7 +8,7 @@ https://user-images.githubusercontent.com/98954528/176402089-4a9b0e9a-0869-4d97-
 
 * （主要）深度优先遍历
 
-void DFSTraverse(Graph G)
+ void DFSTraverse(Graph G)
  {
   for (v=0 ; v < G.vexnum;++v) visited[v]=o;  //初始化辅助数组
   for (v=0 ; v< G.vexnum;++v)
@@ -61,3 +61,27 @@ void DFSTraverse(Graph G)
    }    
   }
  }//BFSTraverse
+
+* 求顶点u到其他顶点的最短路径（广度优先算法BFS）
+ void BFS_MIN_Distance(Graph G,int u){
+  for(i=0;i<G.vexnum;++i){
+   d[i]=⚮；   //初始化路径长度
+   path[i]=-1;  //最短路径从哪个顶点过来
+  }
+  d[u]=0;
+  visited[u]=TRUE;
+  EnQueue(Q,u);
+  while(!isEmpty(Q)){
+  DeQueue(Q,u);
+  for(w=FirstNeighbor(G,u);w>=0;w=NextNeighbor(G,u,w))
+   if(!visited[w]){  //w为u尚未访问的邻接顶点
+   d[w]=d[u]+1;   //路径长度加一
+   path[w]=u; //最短路径应从u到w
+   visited[w]=TRUE; //设已访问标记
+   EnQueue(Q,w);   //顶点w入队
+   }
+  }
+ }
+
+* 迪杰斯特拉算法（最短路径）
+
