@@ -62,6 +62,9 @@ https://user-images.githubusercontent.com/98954528/176402089-4a9b0e9a-0869-4d97-
   }
  }//BFSTraverse
 
+* 最短路径问题
+https://user-images.githubusercontent.com/98954528/178772395-7bb6630c-82c9-49be-91e0-40868fe2a392.png
+
 * 求顶点u到其他顶点的最短路径（广度优先算法BFS）
  void BFS_MIN_Distance(Graph G,int u){
   for(i=0;i<G.vexnum;++i){
@@ -86,3 +89,16 @@ https://user-images.githubusercontent.com/98954528/176402089-4a9b0e9a-0869-4d97-
 * 迪杰斯特拉算法（最短路径）
 Dijkstra算法不适合用于有负权值的带权图（跑毒、中途加电）
 
+* 弗洛伊德算法（Floyd算法最短路径--动态规划思想）可解决负权值的问题
+
+ //--初始化矩阵A和path
+ for (int k=0;k<n;k++){ //考虑以vk作为中转点
+  for (int i=0;i<n;i++){  --遍历整个矩阵，i为行号，j为列号
+   for(int j=0;j<n;j++){
+     if(A[i][j]>A[i][k]+A[k][j])  //以vk为中转点的路径更短
+        A[i][j]=A[i][k]+A[k][j];  //更新最短路径长度
+         path[i][j]=k;            //中转点  
+    }
+  }
+ }
+https://user-images.githubusercontent.com/98954528/178776387-91108eca-8ae1-4734-bfe1-0d3912fca064.png
