@@ -1,0 +1,96 @@
+* 顺序表查找的实现
+ tyedef struct{  //查找表的数据结构（顺序表）
+  ElemType *elem;  //动态数组基址
+  int TableLen;  //表的长度
+ }SSTable;
+ //顺序查找1
+ int Search_Seq(SSTbble ST ,ElemType key ) {
+   int i;
+   for(i=0;i<ST.TableLen && ST.elem[i]!=key;++i);
+    //查找成功，则返回元素下标；查找失败，则返回-1
+   return i==ST。TableLen? -1 : i;
+ }
+ 
+ //顺序查找2（哨兵）:0号位置是哨兵，不放置任何元素，元素从顺序表的第1个位置开始放置(优点：无需判断是否越界，效率更高)
+  int Search_Seq(SSTbble ST ,ElemType key ) {
+  ST.elem[0]=key;         //"哨兵"
+  int i;
+  for(i=ST.TableLen;ST.elem[i]!=key;--i);    //从后往前找
+  return i;   //查找成功，则返回元素下标；查找失败，则返回0
+ }//查找成功O（n+1/2）  查找失败O（n+1）
+
+* 折半查找（二分查找，仅适用于有序的顺序表--拥有随机访问的特性，链表没有）
+ //折半查找
+ int Binary_Search(SSTable L,ElemType key){
+  int low=0,high=L.TableLen-1,mid;
+  while(low<=high){
+   mid=(low+hiigh)/2;        //取中间位置
+  if(L.elem[mid]==key)
+     return mid;         //查找成功则返回所在位置
+  else if(L.elem[mid]>key)
+     high=mid-1;         //从前半部分继续查找
+   else
+     low=mid+1;          //从后半部分继续查找
+  }
+   return -1;            //查找失败，则返回-1
+ }
+* 分块查找(数据结构)
+ //索引表
+ typedef struct{
+  ElemType maxValue;
+  int low,high;
+ }Index;
+ //顺序表存储的实际元素
+ ElemType List[100];、
+
+* 二叉排序树结点
+ typedef etruct BSTNode{
+   int key;
+   struct BSTNode  *lchild,*rchild;
+ }BSTNode,*BSTree;
+
+//在二叉排序树中查找值为key的结点(非递归)  最坏空间复杂度o（1）
+  BSTNode *BST_Search( BSTree T,int key){
+   while(T!=NULL&& key!=T->key){
+    if(key<T->key) T=T->lchild;
+     else T=T->rchiid;
+   }
+ }
+//在二叉排序树中查找值为key的结点（递归实现）最坏空间复杂度o（h）
+  BSTNode *BSTSearch(BSTree T,int key){
+   if(T==NULL)
+     return NULL;
+   if(key=T->key)
+     return T;
+   else if(key<T->key)
+     return BSTSearch(T->lchild,key);
+   else
+     return BSTSerch(T->rchild,key);  
+ }
+
+//在二叉排序树插入关键字为k的新结点（递归实现）最坏空间复杂度o（h）
+ int BST_Inert(BSTree &T,int k){
+  if(T==NULL){
+   T=(BSTree)malloc(sizeof(BSTNode));
+   T->key=k;
+   T->lchild=T->rchild=NULL;
+   return 1;          //返回1插入成功
+ }
+ else if(k==T->key)   //树中存在相同的关键字的结点。插入失败
+       return 0; 
+ else if(k<T->key)
+       return BST_Insert(T-lchild,k);
+ else
+       return BST_Insert(T->rchild,k);
+ }
+//非递归
+
+//按照str[]中的关键字序列建立二叉排序树
+ void Creat_BST(BSTree &T,int str[],int n){
+  T=NULL;
+  int i=0;
+  while(i<n){        //依次将每个关键字插入到二叉排序树中
+   BST-Inert(T,str[i]);
+   i++;
+ } 
+}
