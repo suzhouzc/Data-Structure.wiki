@@ -94,3 +94,44 @@
    i++;
  } 
 }
+
+* AVL--平衡二叉树   ASL--平均查找长度
+平衡二叉树的结点
+ typedef struct AVLNode{
+  int key;   //数据域
+  int balance;  //平衡因子
+  struct AVLNode *lchild, *rchild; 
+}AVLNode,*AVLTree;
+
+https://user-images.githubusercontent.com/98954528/179329418-7065d75b-e58f-4d24-961d-42be6c7fd5f8.png
+
+
+平衡二叉树的最大深度为O（log n），平均查找长度/查找的时间复杂度为O（log n）
+
+* 平衡二叉树的删除
+https://user-images.githubusercontent.com/98954528/179336290-0ae0b001-5205-4bed-87f0-70924d409b2c.png
+
+* 比较（BST--二叉排序树  AVL--平衡二叉树）红黑树
+https://user-images.githubusercontent.com/98954528/179336750-c3cdae83-7e4f-402c-a95f-2438b42d0b49.png
+
+用途：1、平衡二叉树：适用于以查为主，很少插入、删除的场景。
+      2、红黑树：适用于频繁插入、删除的场景，实用性更强。
+
+* 红黑树与普通平衡二叉树的特殊要求(左根右，根叶黑，不红红，黑路同)
+https://user-images.githubusercontent.com/98954528/179337079-a1b823c9-b26d-4e55-b512-e007f6e821e3.png
+* 数据结构
+ struct RBnode{
+  //红黑树的结点的定义
+  int key;  //关键字的值
+  RBnode*parent;  //父节点指针
+  RBnode*lChild;  //左孩子指针
+  RBnode*rChild;  //右孩子指针
+  int color;      //结点颜色，如：可用0/1表示 黑/红，也可以使用枚举型enum表示颜色
+};
+
+* 性质：
+https://user-images.githubusercontent.com/98954528/179337542-662768f1-9d42-419e-8b7f-254f18555723.png
+
+
+
+
