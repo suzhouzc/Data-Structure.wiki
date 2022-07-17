@@ -128,9 +128,55 @@ https://user-images.githubusercontent.com/98954528/179337079-a1b823c9-b26d-4e55-
   RBnode*rChild;  //右孩子指针
   int color;      //结点颜色，如：可用0/1表示 黑/红，也可以使用枚举型enum表示颜色
 };
+* 红黑树的插入
+https://user-images.githubusercontent.com/98954528/179381355-f9ed153f-6afd-41a0-b0a1-7dd4cb6d6f7b.png
 
 * 性质：
 https://user-images.githubusercontent.com/98954528/179337542-662768f1-9d42-419e-8b7f-254f18555723.png
+
+根节点黑高为h的红黑树，内部结点数（关键字）（null是外部结点）至少有2^h-1个（最少情况是总共h层黑结点的满树形态）
+https://user-images.githubusercontent.com/98954528/179381681-16cc5c57-acbd-4903-b41b-817f0f413b99.png
+
+
+红黑树中左右子树的高度之差小于2倍
+
+* 红黑树
+https://user-images.githubusercontent.com/98954528/179381334-03efcd45-40b7-4574-bdde-e0464979ab52.png
+
+
+* 红黑树的删除
+https://user-images.githubusercontent.com/98954528/179381728-5fa2bd68-2260-44a9-b5ed-b7962165c329.png
+
+* B树
+//5叉排序树的结点定义
+ struct Node{
+  ElemType keys[4];    //最多4个关键字
+  struct Node * child[5];  //最多5个孩子
+  int num;               //结点中有几个关键字
+ };
+https://user-images.githubusercontent.com/98954528/179382412-0ad8b1b0-2916-4c07-8289-56648965bf8b.png
+https://user-images.githubusercontent.com/98954528/179382445-90cb2ee0-c122-4ec1-9570-e636d0361759.png
+
+https://user-images.githubusercontent.com/98954528/179382496-83af0a36-9747-48fc-9248-dfc0ed4fdc71.png
+
+* B树的最小高度和最大高度
+https://user-images.githubusercontent.com/98954528/179383729-ef5d9f3c-aeff-4387-ad73-7938e8a7df48.png
+https://user-images.githubusercontent.com/98954528/179383755-273df0e4-7f49-4c27-a269-2cfa7b99367a.png
+（2）
+https://user-images.githubusercontent.com/98954528/179383765-33f0df10-1a7e-41dc-acac-44fd986cb248.png
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
