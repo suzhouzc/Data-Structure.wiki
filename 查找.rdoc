@@ -192,6 +192,11 @@ https://user-images.githubusercontent.com/98954528/179486270-287f6079-cce5-4995-
 https://user-images.githubusercontent.com/98954528/179486781-f402c791-0cdb-492c-91bd-68db813e7fd4.png
 （2）平方探测法（散列表长度m必须是一个可以表示成4j+3的素数--质数，才能探测到所有的位置）--二次探测法其中k<=m/2
 https://user-images.githubusercontent.com/98954528/179490447-5c5e69ae-1936-4103-baef-41062ee612d8.png
+ (3)伪随机
+https://user-images.githubusercontent.com/98954528/179536873-22cc5417-2d75-4a03-a893-3f31fb8c7422.png
+（4）再散列法
+https://user-images.githubusercontent.com/98954528/179537095-04223a4a-2b9b-4016-8909-517272025bc6.png
+
 
 * 查找长度判断（第一个查找长度为6）
 https://user-images.githubusercontent.com/98954528/179488534-1c383c69-5743-488d-bd1c-e8f45c631f0d.png
