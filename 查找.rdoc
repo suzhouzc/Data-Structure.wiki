@@ -165,6 +165,54 @@ https://user-images.githubusercontent.com/98954528/179383755-273df0e4-7f49-4c27-
 （2）
 https://user-images.githubusercontent.com/98954528/179383765-33f0df10-1a7e-41dc-acac-44fd986cb248.png
 
+* B树的插入和删除
+核心要求：1、对于m阶B树--除根节点外，结点关键字个数[m/2]向上取整-1<=n<=m-1  2、子树0<关键字1<子树1<关键字2<子树2<……
+
+* B+树的特点（支持顺序查找）无论查找成功与否，最终一定都要走到最下面一层结点
+https://user-images.githubusercontent.com/98954528/179477751-3193000a-3b4a-4fb3-8d68-fee3697092a2.png
+（3）非叶根结点至少有两颗子树，其他每个分支结点至少有[m/2]向上取整颗子树。
+![image](https://user-images.githubusercontent.com/98954528/179478000-8dbb3b60-9816-41ab-bb31-057a621a420e.png)
+
+https://user-images.githubusercontent.com/98954528/179480596-fc3785d3-5c0a-4fff-9a72-79c6f68966a8.png
+
+* 哈希表（散列表）拉链法
+https://user-images.githubusercontent.com/98954528/179483055-5b443627-1724-49e5-be9f-dcc6b36b5a27.png
+装填因子越大，查找成功的平均查找长度就越大
+* 方法（设计目标--让不同关键字的冲突尽可能地少）
+https://user-images.githubusercontent.com/98954528/179484213-212013a2-fbe0-4a60-95d0-c1ca5000ae5d.png
+https://user-images.githubusercontent.com/98954528/179484458-59dcf960-6767-4de3-84e5-29c80b80892b.png
+https://user-images.githubusercontent.com/98954528/179484782-0dd7aeb7-85ef-4e00-9509-fcd1979be6f7.png
+https://user-images.githubusercontent.com/98954528/179485370-2eed8aee-b57d-4ed5-a80f-37551f737b28.png
+https://user-images.githubusercontent.com/98954528/179485459-af1c7dbf-d18a-4cd7-b64a-e230df73bf1b.png
+https://user-images.githubusercontent.com/98954528/179485533-a74e6a87-8e35-4ab3-bb61-d886b0a977f0.png
+
+* 开放定址法
+https://user-images.githubusercontent.com/98954528/179486270-287f6079-cce5-4995-9dd5-264238b78fd0.png
+（1）线性探测法
+https://user-images.githubusercontent.com/98954528/179486781-f402c791-0cdb-492c-91bd-68db813e7fd4.png
+（2）平方探测法（散列表长度m必须是一个可以表示成4j+3的素数--质数，才能探测到所有的位置）--二次探测法其中k<=m/2
+https://user-images.githubusercontent.com/98954528/179490447-5c5e69ae-1936-4103-baef-41062ee612d8.png
+
+* 查找长度判断（第一个查找长度为6）
+https://user-images.githubusercontent.com/98954528/179488534-1c383c69-5743-488d-bd1c-e8f45c631f0d.png
+
+* 删除操作
+https://user-images.githubusercontent.com/98954528/179489447-8d189078-ab84-486e-b3bb-92a4581408b5.png
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
